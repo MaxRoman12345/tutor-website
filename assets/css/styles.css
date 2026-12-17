@@ -985,6 +985,54 @@ html.js img[data-fade].is-loaded {
 }
 
 /* =========================================================
+   FAQ
+   ========================================================= */
+.faq {
+  display: grid;
+  gap: 10px;
+  max-width: 780px;
+  margin-inline: auto;
+}
+.faq__item summary {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 52px 18px 22px;
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+.faq__item summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: var(--ocean-50);
+  border: 1px solid var(--ocean-200);
+  color: var(--ocean);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+}
+.faq__item[open] summary::after {
+  content: "\2212";
+}
+.faq__item p {
+  padding: 0 22px 20px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* =========================================================
    Programme page
    ========================================================= */
 .programme-steps {
