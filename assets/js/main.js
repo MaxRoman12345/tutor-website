@@ -1,83 +1,85 @@
-/* Systemised Maths - click-to-enlarge gallery images */
+/* Systemised Maths - site scripts */
 (function () {
   'use strict';
 
-  var dialog = document.getElementById('lightbox');
-  if (!dialog) return;
+  var root = document.documentElement;
 
-  var full    = dialog.querySelector('.lightbox__frame img');
-  var caption = dialog.querySelector('.lightbox__caption');
-  var count   = dialog.querySelector('.lightbox__count');
-  var controls = dialog.querySelector('.lightbox__controls');
+  /* ---------- page loader: the page is ready to use ---------- */
+  root.classList.remove('is-loading');
 
-  var group = [];   /* shots in the gallery currently being viewed */
-  var index = 0;
+  /* ---------- fade images in once loaded ---------- */
+  document.querySelectorAll('img[data-fade]').forEach(function (img) {
+    function done() { img.classList.add('is-loaded'); }
+    if (img.complete && img.naturalWidth) return done();
+    img.addEventListener('load', done);
+    img.addEventListener('error', done);
+  });
 
-  function show(i) {
-    index = (i + group.length) % group.length;
-
-    var shot = group[index];
-    var img  = shot.querySelector('img');
-
-    full.src = img.currentSrc || img.src;
-    full.alt = img.alt;
-    caption.textContent = shot.dataset.caption || '';
-    count.textContent = (index + 1) + ' / ' + group.length;
-    controls.hidden = group.length < 2;
+  /* ---------- mobile menu ---------- */
+  var header = document.querySelector('.site-header');
+  var toggle = document.querySelector('.menu-toggle');
+  if (header && toggle) {
+    toggle.addEventListener('click', function () {
+      var open = header.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    header.querySelectorAll('.site-nav a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        header.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 
-  function open(shot) {
-    var gallery = shot.closest('.gallery');
-    group = Array.prototype.slice.call(
-      (gallery || document).querySelectorAll('.shot')
-    );
-    show(group.indexOf(shot));
+  /* ---------- booking form ---------- */
+  var form = document.getElementById('book-form');
+  if (form) {
+    var done = document.getElementById('book-done');
+    var email = 'hello@systemisedmaths.co.uk';
 
-    document.documentElement.classList.add('is-locked');
-    if (typeof dialog.showModal === 'function') {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute('open', '');
+    /* "Book a call with Roman" links arrive as contact.html?with=roman */
+    var who = new URLSearchParams(window.location.search).get('with');
+    if (who) {
+      var pick = form.querySelector('input[name="with"][value="' + who + '"]');
+      if (pick) pick.checked = true;
     }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      var data = new FormData(form);
+      function val(name) { return (data.get(name) || '').toString().trim(); }
+
+      var lines = [
+        'Request: ' + val('request'),
+        'Speak with: ' + val('with'),
+        '',
+        'Parent name: ' + val('name'),
+        'Email: ' + val('email'),
+        'Phone: ' + (val('phone') || '-'),
+        '',
+        'Student name: ' + (val('student') || '-'),
+        'Level: ' + val('level'),
+        'Year group: ' + (val('year') || '-'),
+        'Exam board: ' + val('board'),
+        '',
+        'Good times for a call: ' + (val('times') || '-'),
+        '',
+        'Anything else:',
+        val('message') || '-'
+      ];
+
+      var subject = val('request') + ' - ' + val('name') + ' (' + val('level') + ')';
+      var href = 'mailto:' + email +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+
+      window.location.href = href;
+
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
   }
-
-  function unlock() {
-    document.documentElement.classList.remove('is-locked');
-    full.removeAttribute('src');
-  }
-
-  function close() {
-    if (typeof dialog.close === 'function' && dialog.open) {
-      dialog.close();
-    } else {
-      dialog.removeAttribute('open');
-    }
-    unlock();
-  }
-
-  document.querySelectorAll('.shot').forEach(function (shot) {
-    shot.addEventListener('click', function () { open(shot); });
-  });
-
-  dialog.addEventListener('click', function (event) {
-    var action = event.target.dataset ? event.target.dataset.lb : null;
-
-    if (action === 'close') return close();
-    if (action === 'prev')  return show(index - 1);
-    if (action === 'next')  return show(index + 1);
-
-    /* click on empty space around the image closes it */
-    if (!event.target.closest('.lightbox__frame, .lightbox__controls')) close();
-  });
-
-  dialog.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') { event.preventDefault(); return close(); }
-    if (group.length < 2) return;
-    if (event.key === 'ArrowLeft')  { event.preventDefault(); show(index - 1); }
-    if (event.key === 'ArrowRight') { event.preventDefault(); show(index + 1); }
-  });
-
-  /* belt and braces: Esc handled by the browser, or dialog.close() elsewhere */
-  dialog.addEventListener('cancel', unlock);
-  dialog.addEventListener('close', unlock);
 })();

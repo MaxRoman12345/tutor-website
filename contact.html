@@ -3,84 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact - Systemised Maths</title>
-<meta name="description" content="Get in touch with Systemised Maths, a Sevenoaks-based tutoring agency for GCSE and A-Level Maths.">
+<title>Book a call - Systemised Maths</title>
+<meta name="description" content="Book a no-obligation call with Roman or Max, or register for GCSE and A-Level Maths tutoring with Systemised Maths in Sevenoaks, Kent.">
+<meta name="theme-color" content="#0b1f3a">
 <link rel="icon" type="image/png" href="image-assets/Logo.png" sizes="512x512">
 <link rel="apple-touch-icon" href="image-assets/Logo.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Contact - Systemised Maths">
-<meta property="og:description" content="Get in touch with Systemised Maths, a Sevenoaks-based tutoring agency for GCSE and A-Level Maths.">
+<meta property="og:title" content="Book a call - Systemised Maths">
+<meta property="og:description" content="Book a no-obligation call with Roman or Max, or register for GCSE and A-Level Maths tutoring with Systemised Maths in Sevenoaks, Kent.">
 <meta property="og:image" content="image-assets/Logo.png">
 <meta name="twitter:card" content="summary">
+<script>document.documentElement.className += ' js is-loading';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=24">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
+
+<div class="page-loader" aria-hidden="true">
+  <span class="page-loader__mark">Systemised<br>Maths</span>
+  <span class="page-loader__bar"></span>
+</div>
 
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="shell site-header__inner">
-    <a class="wordmark" href="index.html">Systemised Maths</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="programme.html">Programme &amp; Software</a>
+    <a class="wordmark" href="index.html">Systemised<br>Maths</a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="programme.html">How it works</a>
+      <a href="tutors.html">Our tutors</a>
+      <a href="index.html#pricing">Pricing</a>
       <a href="contact.html" aria-current="page">Contact</a>
     </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--ocean btn--sm" href="contact.html">Book a call</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="main">
 
   <section class="hero">
-    <div class="shell hero__grid">
-
-  <div class="hero__copy">
-    <p class="eyebrow">Get in touch</p>
-    <h1 class="hero__title">Let’s discuss your child’s GCSE or A-Level Maths prep.</h1>
-    <p class="lede">Based in Sevenoaks, Systemised Maths provides structured, targeted GCSE and A-Level Maths tuition. Reach out today to discuss availability, ask a question, or see if our approach is the right fit.</p>
-  </div>
-
-      <div class="contact-card">
-        <h2>Contact details</h2>
-        <dl>
-          <div class="contact-row">
-            <dt>Based in</dt>
-            <dd>Sevenoaks, Kent</dd>
-          </div>
-          <div class="contact-row">
-            <dt>Phone</dt>
-            <dd><a href="tel:+447585054728">07585 054728</a></dd>
-          </div>
-          <div class="contact-row">
-            <dt>Email</dt>
-            <dd><a href="mailto:hello@systemisedmaths.co.uk">hello@systemisedmaths.co.uk</a></dd>
-          </div>
-        </dl>
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow">Book a call</p>
+        <h1 class="hero__title">Let's talk about your child's Maths.</h1>
+        <p class="lede">Book a relaxed, no-obligation call with Roman or Max, or register to get started. Tell us a little about your child and we'll get back to you to arrange a time.</p>
       </div>
 
+      <div class="book__grid" id="book">
+
+        <div>
+          <form class="card form" id="book-form" action="mailto:hello@systemisedmaths.co.uk" method="post" enctype="text/plain" novalidate>
+            <h2>Your details</h2>
+            <p class="form__intro">Takes about a minute. Fields marked optional can be left blank.</p>
+
+            <fieldset class="fieldset">
+              <legend>What would you like?</legend>
+              <div class="choices choices--two">
+                <label class="choice">
+                  <input type="radio" name="request" value="Call request" checked>
+                  <span class="choice__box"><span>A quick call first<small>Ask questions, no commitment</small></span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="request" value="Registration">
+                  <span class="choice__box"><span>Register to start<small>We'll arrange the baseline</small></span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend>Who would you like to speak with?</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="with" value="Roman">
+                  <span class="choice__box">
+                    <img src="image-assets/RomanHeadshot-web.jpg" alt="" width="900" height="900" decoding="async">
+                    Roman
+                  </span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="with" value="Max">
+                  <span class="choice__box">
+                    <img src="image-assets/MaxHeadshot.JPG" alt="" width="1066" height="1066" decoding="async">
+                    Max
+                  </span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="with" value="Either" checked>
+                  <span class="choice__box">
+                    <span class="choice__avatar" aria-hidden="true">R+M</span>
+                    Either
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input class="input" id="f-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="f-student">Your child's name <span class="optional">(optional)</span></label>
+                <input class="input" id="f-student" name="student" type="text" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input class="input" id="f-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+                <input class="input" id="f-phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-level">Level</label>
+                <select class="input" id="f-level" name="level" required>
+                  <option value="GCSE">GCSE</option>
+                  <option value="A-Level">A-Level</option>
+                  <option value="A-Level Further Maths">A-Level Further Maths</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-board">Exam board</label>
+                <select class="input" id="f-board" name="board">
+                  <option value="Not sure">Not sure</option>
+                  <option value="Edexcel">Edexcel</option>
+                  <option value="AQA">AQA</option>
+                  <option value="OCR A">OCR A</option>
+                  <option value="OCR B (MEI)">OCR B (MEI)</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-year">Year group <span class="optional">(optional)</span></label>
+                <input class="input" id="f-year" name="year" type="text" placeholder="e.g. Year 11">
+              </div>
+              <div class="field">
+                <label for="f-times">Good times for a call <span class="optional">(optional)</span></label>
+                <input class="input" id="f-times" name="times" type="text" placeholder="e.g. weekday evenings">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-message">Anything we should know? <span class="optional">(optional)</span></label>
+              <textarea class="input" id="f-message" name="message" placeholder="Goals, target grades, topics they find tricky..."></textarea>
+            </div>
+
+            <div class="form__submit">
+              <button class="btn btn--dark" type="submit">Send request</button>
+              <p class="form__small">This opens your email app with everything filled in - just press send.</p>
+            </div>
+          </form>
+
+          <div class="card form-done" id="book-done" tabindex="-1" hidden>
+            <span class="form-done__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h2>Nearly there - just press send.</h2>
+            <p>Your email app should have opened with your details filled in. Once you send it, we'll get back to you to arrange a time.</p>
+            <p>If nothing opened, email us at <a href="mailto:hello@systemisedmaths.co.uk">hello@systemisedmaths.co.uk</a> or call <a href="tel:+447585054728">07585 054728</a>.</p>
+          </div>
+        </div>
+
+        <aside class="card contact-card">
+          <h2>Prefer to talk now?</h2>
+          <p>Give us a ring or drop us an email.</p>
+          <dl class="contact-list">
+            <div class="contact-row">
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+              </span>
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+447585054728">07585 054728</a></dd>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5z"/></svg>
+              </span>
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:hello@systemisedmaths.co.uk">hello@systemisedmaths.co.uk</a></dd>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </span>
+              <div>
+                <dt>Based in</dt>
+                <dd>Sevenoaks, Kent</dd>
+              </div>
+            </div>
+          </dl>
+          <div class="founder-faces">
+            <div class="founder-faces__imgs">
+              <img src="image-assets/RomanHeadshot-web.jpg" alt="" width="900" height="900" decoding="async">
+              <img src="image-assets/MaxHeadshot.JPG" alt="" width="1066" height="1066" decoding="async">
+            </div>
+            <p>You'll hear back from Roman or Max personally.</p>
+          </div>
+        </aside>
+
+      </div>
     </div>
   </section>
 
 </main>
 
-<div class="dark-zone">
-<section class="cta">
-  <div class="shell">
-    <h2>Give them the right structure for exam success.</h2>
-    <p>Get in touch to arrange an initial chat about their goals and target grades.</p>
-  </div>
-</section>
+<!-- ===================== CTA + FOOTER ===================== -->
 
-  <footer class="site-footer">
-    <div class="shell site-footer__inner">
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <div>
       <span class="wordmark">Systemised Maths</span>
-      <small>© 2026 Systemised Maths</small>
+      <p>Sevenoaks, Kent &middot; &copy; 2026</p>
     </div>
-  </footer>
-</div>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="programme.html">How it works</a>
+      <a href="tutors.html">Our tutors</a>
+      <a href="contact.html">Contact</a>
+      <a href="tel:+447585054728">07585 054728</a>
+      <a href="mailto:hello@systemisedmaths.co.uk">hello@systemisedmaths.co.uk</a>
+    </nav>
+  </div>
+</footer>
 
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=21" defer></script>
 </body>
 </html>
