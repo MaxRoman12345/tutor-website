@@ -54,7 +54,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 24px;
 }
 
 body {
@@ -216,6 +216,10 @@ textarea {
   font-weight: 500;
   color: var(--ink-soft);
 }
+.pill strong {
+  font-weight: 650;
+  color: var(--ink);
+}
 .pill svg {
   flex: none;
 }
@@ -324,6 +328,15 @@ html.js img[data-fade].is-loaded {
   z-index: 50;
   background: var(--navy);
   color: #fff;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s ease 0.1s;
+}
+/* once the page is scrolled, the header fades out then slides away */
+.site-header.is-hidden {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .site-header__inner {

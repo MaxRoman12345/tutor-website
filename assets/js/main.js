@@ -31,6 +31,25 @@
     });
   }
 
+  /* ---------- header fades away once the page is scrolled ---------- */
+  if (header) {
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var hide = window.scrollY > 80;
+      if (hide === header.classList.contains('is-hidden')) return;
+      header.classList.toggle('is-hidden', hide);
+      if (hide && toggle) {
+        header.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
   /* ---------- booking form ---------- */
   var form = document.getElementById('book-form');
   if (form) {
