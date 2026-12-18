@@ -4,8 +4,60 @@
 
   var root = document.documentElement;
 
+  /* =========================================================
+     META PIXEL
+     Paste your Pixel ID (a number from Meta Events Manager)
+     between the quotes below to switch it on. Leave it empty
+     to keep it off. Once on, visitors see a small cookie
+     banner and the pixel only loads if they press Accept.
+     ========================================================= */
+  var META_PIXEL_ID = '';
+
   /* ---------- page loader: the page is ready to use ---------- */
   root.classList.remove('is-loading');
+
+
+  /* ---------- Meta pixel, only after cookie consent ---------- */
+  var CONSENT_KEY = 'sm-cookie-consent';
+  function loadPixel() {
+    if (window.fbq) return;
+    /* Meta's standard base code */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', META_PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  function track(event) { if (window.fbq) window.fbq('track', event); }
+
+  if (/^\d+$/.test(META_PIXEL_ID)) {
+    var choice = null;
+    try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+    if (choice === 'yes') {
+      loadPixel();
+    } else if (choice !== 'no') {
+      var bar = document.createElement('div');
+      bar.className = 'cookie-bar';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Cookie choice');
+      bar.innerHTML =
+        '<p>We\'d like to use a cookie from Meta to see how our Facebook and Instagram ads perform. ' +
+        '<a href="privacy.html#cookies">Learn more</a></p>' +
+        '<div class="cookie-bar__actions">' +
+        '<button type="button" class="btn btn--ghost" data-c="no">No thanks</button>' +
+        '<button type="button" class="btn btn--dark" data-c="yes">Accept</button></div>';
+      bar.addEventListener('click', function (e) {
+        var c = e.target.getAttribute && e.target.getAttribute('data-c');
+        if (!c) return;
+        try { localStorage.setItem(CONSENT_KEY, c); } catch (err) {}
+        if (c === 'yes') loadPixel();
+        bar.remove();
+      });
+      document.body.appendChild(bar);
+    }
+  }
 
   /* ---------- fade images in once loaded ---------- */
   document.querySelectorAll('img[data-fade]').forEach(function (img) {
@@ -94,6 +146,7 @@
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(lines.join('\n'));
 
+      track('Lead');
       window.location.href = href;
 
       form.hidden = true;
