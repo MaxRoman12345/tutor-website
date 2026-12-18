@@ -108,12 +108,26 @@
     var done = document.getElementById('book-done');
     var email = 'hello@systemisedmaths.co.uk';
 
-    /* "Book a call with Roman" links arrive as contact.html?with=roman */
-    var who = new URLSearchParams(window.location.search).get('with');
-    if (who) {
-      var pick = form.querySelector('input[name="with"][value="' + who + '"]');
-      if (pick) pick.checked = true;
+    /* the call is optional: call-only fields show when "With a quick call" is picked */
+    var phone = document.getElementById('f-phone');
+    var phoneNote = form.querySelector('[data-phone-note]');
+    var submitBtn = form.querySelector('[data-submit]');
+    function isCall() {
+      var r = form.querySelector('input[name="request"]:checked');
+      return !!r && r.value === 'Call request';
     }
+    function syncCall() {
+      var call = isCall();
+      form.querySelectorAll('[data-call-only]').forEach(function (el) { el.hidden = !call; });
+      if (phone) phone.required = call;
+      if (phoneNote) phoneNote.hidden = call;
+      if (submitBtn) submitBtn.textContent = call ? 'Request a call' : 'Send enquiry';
+    }
+    form.querySelectorAll('input[name="request"]').forEach(function (r) {
+      r.addEventListener('change', syncCall);
+    });
+
+    syncCall();
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -122,9 +136,9 @@
       var data = new FormData(form);
       function val(name) { return (data.get(name) || '').toString().trim(); }
 
+      var call = isCall();
       var lines = [
-        'Request: ' + val('request'),
-        'Speak with: ' + val('with'),
+        'Request: ' + (call ? 'Call request' : 'Enquiry by email'),
         '',
         'Parent name: ' + val('name'),
         'Email: ' + val('email'),
@@ -135,8 +149,8 @@
         'Year group: ' + (val('year') || '-'),
         'Exam board: ' + val('board'),
         '',
-        'Good times for a call: ' + (val('times') || '-'),
-        '',
+        call ? 'Good times for a call: ' + (val('times') || '-') : null,
+        call ? '' : null,
         'Anything else:',
         val('message') || '-'
       ];
@@ -144,7 +158,7 @@
       var subject = val('request') + ' - ' + val('name') + ' (' + val('level') + ')';
       var href = 'mailto:' + email +
         '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines.join('\n'));
+        '&body=' + encodeURIComponent(lines.filter(function (l) { return l !== null; }).join('\n'));
 
       track('Lead');
       window.location.href = href;
