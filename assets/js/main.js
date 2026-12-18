@@ -11,7 +11,7 @@
      to keep it off. Once on, visitors see a small cookie
      banner and the pixel only loads if they press Accept.
      ========================================================= */
-  var META_PIXEL_ID = '';
+  var META_PIXEL_ID = '1792839331777704';
 
   /* ---------- page loader: the page is ready to use ---------- */
   root.classList.remove('is-loading');
