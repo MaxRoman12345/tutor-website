@@ -668,6 +668,12 @@ html.js img[data-fade].is-loaded {
   padding: 0;
   margin-bottom: 0;
 }
+.person__subjects {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
 .person__cta {
   margin-top: auto;
   padding-top: 18px;
